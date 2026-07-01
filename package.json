@@ -1,0 +1,19 @@
+{
+  "name": "studentlistapp",
+  "version": "1.0.0",
+  "description": "Student List App with MySQL, Express and EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.22.2",
+    "mysql2": "^3.22.5"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
