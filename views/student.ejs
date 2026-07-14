@@ -24,16 +24,26 @@
             <div class="card-body">
                 <p><b>Student Name:</b><br> <%= student.name %></p>
                 <p><b>Student Image:</b><br>
-                    <img src="<%= student.image %>" width="20%" alt="<%= student.name %>">
+                    <% if (student.image) { %>
+                        <% const imgSrc = student.image.startsWith('http') ? student.image : '/uploads/' + student.image; %>
+                        <img src="<%= imgSrc %>" width="20%" alt="<%= student.name %>">
+                    <% } else { %>
+                        <span class="text-muted">No photo</span>
+                    <% } %>
                 </p>
                 <p><b>Date of Birth:</b><br>
-                    <%= new Date(student.dob).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) %>
+                    <% const [dy, dm, dd] = student.dob.split('-'); %>
+                    <%= new Date(dy, dm - 1, dd).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) %>
                 </p>
                 <p><b>Contact:</b><br> <%= student.contact %></p>
             </div>
         </div>
         <div class="text-center mt-3">
             <a href="/" class="btn btn-secondary">Back to List</a>
+            <a href="/editStudent/<%= student.studentId %>" class="btn btn-primary">Edit</a>
+            <form action="/deleteStudent/<%= student.studentId %>" method="POST" class="d-inline" onsubmit="return confirm('Delete <%= student.name %>? This cannot be undone.');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
         </div>
     <% } else { %>
         <p>No student found.</p>

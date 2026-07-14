@@ -21,7 +21,7 @@
         <div class="col-md-5">
             <h2 class="text-center mb-4">Add New Student</h2>
 
-            <form action="/addStudent" method="POST">
+            <form action="/addStudent" method="POST" enctype="multipart/form-data">
 
                 <div class="mb-3 text-center">
                     <label class="form-label">Student Name:</label>
@@ -39,8 +39,8 @@
                 </div>
 
                 <div class="mb-4 text-center">
-                    <label class="form-label">Image:</label>
-                    <input type="text" name="image" class="form-control" placeholder="Paste image URL here" required>
+                    <label class="form-label">Photo:</label>
+                    <input type="file" name="image" class="form-control" accept="image/*" required>
                 </div>
 
                 <div class="text-center">

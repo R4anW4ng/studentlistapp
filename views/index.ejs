@@ -26,6 +26,7 @@
                 <th>Student Image</th>
                 <th>Dob</th>
                 <th>Contact</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -37,12 +38,24 @@
                         </a>
                     </td>
                     <td>
-                        <img src="<%= students[i].image %>" width="60" alt="<%= students[i].name %>">
+                        <% if (students[i].image) { %>
+                            <% const imgSrc = students[i].image.startsWith('http') ? students[i].image : '/uploads/' + students[i].image; %>
+                            <img src="<%= imgSrc %>" width="60" alt="<%= students[i].name %>">
+                        <% } else { %>
+                            <span class="text-muted">No photo</span>
+                        <% } %>
                     </td>
                     <td>
-                        <%= new Date(students[i].dob).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) %>
+                        <% const [dy, dm, dd] = students[i].dob.split('-'); %>
+                        <%= new Date(dy, dm - 1, dd).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) %>
                     </td>
                     <td><%= students[i].contact %></td>
+                    <td>
+                        <a href="/editStudent/<%= students[i].studentId %>" class="btn btn-sm btn-primary">Edit</a>
+                        <form action="/deleteStudent/<%= students[i].studentId %>" method="POST" class="d-inline" onsubmit="return confirm('Delete <%= students[i].name %>? This cannot be undone.');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
                 </tr>
             <% } %>
         </tbody>
